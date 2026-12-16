@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Site address: https://ankit-opvs.vercel.app (Vercel project name: ankit-opvs)
+# Address badle to neeche wali Sitemap line bhi badlo:
+Sitemap: https://ankit-opvs.vercel.app/sitemap.xml
