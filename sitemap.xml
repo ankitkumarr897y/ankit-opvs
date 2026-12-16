@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Site address: https://ankit.opvs.vercel.app
-     Vercel project ka naam exactly "ankit.opvs" rakho tabhi ye
+<!-- Site address: https://ankitopvs.vercel.app
+     Vercel project ka naam exactly "ankitopvs" rakho tabhi ye
      address milega. Agar Vercel project name alag ho gaya ya
      custom domain lagaya, to is file me aur index.html,
-     robots.txt, llms.txt me https://ankit-opvs.vercel.app
+     robots.txt, llms.txt me https://ankitopvs.vercel.app
      ko asli address se replace karo (bina aakhir wale slash ke). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://ankit-opvs.vercel.app/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ankit-opvs.vercel.app/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://ankit-opvs.vercel.app/?lang=hi"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://ankit-opvs.vercel.app/?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ankit-opvs.vercel.app/?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://ankit-opvs.vercel.app/?lang=de"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ankit-opvs.vercel.app/"/>
+    <loc>https://ankitopvs.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ankitopvs.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aopvsnkit-.vercel.app/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ankitopvs.vercel.app/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ankitopvs.vercel.app/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ankitopvs.vercel.app/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ankitopvs.vercel.app/"/>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
