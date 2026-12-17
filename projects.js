@@ -1,27 +1,52 @@
 /* ============================================================
-   NAYA PROJECT ADD KARNA HAI? Bas ye file edit karo.
+   NAYA DESIGN / PROJECT ADD KARNA HAI? Bas ye file edit karo.
    ------------------------------------------------------------
-   1. Apni thumbnail image (1280 x 720 size best hai) ko
-      images/work/ folder me daalo. File ka naam chhota rakho,
-      jaise: meri-nayi-thumbnail.jpg  (space mat rakho)
-   2. Agar badi full-size image bhi hai to wahi file
-      images/work-full/ me bhi daal do. Nahi hai to dono
-      jagah ek hi naam chalega — bas file dono folder me ho.
+   1. Apni design image ka naam chhota English me rakho,
+      space bilkul nahi. Jaise: meri-nayi-thumbnail.jpg
+      Image compress mat karo — original full quality file
+      hi rakho, website par hamesha full colour dikhegi.
+   2. Wahi ek file dono folder me daalo:
+        images/work/       (gallery card ke liye)
+        images/work-full/  (click karne par badi image)
+      Dono jagah file ka naam ek hi rakho.
    3. Neeche ek purana block copy karo ( { se }, tak ),
-      list ke SABSE UPAR paste karo, aur 4 cheezein badlo:
+      list ke SABSE UPAR paste karo, aur ye badlo:
         title    = project ka naam
         category = "gaming" ya "finance" ya "entertainment"
-        img      = images/work/ ke andar wali file ka naam
-        full     = images/work-full/ ke andar wali file ka naam
+        img      = "images/work/" + tumhari file ka naam
+        full     = "images/work-full/" + wahi file ka naam
         note     = "noteGaming" / "noteFinance" /
                    "noteChallenge" / "noteStory" (ek chun lo)
-   4. File save karo. Bas — website par naya project
-      sabse pehle dikhega. Design code chhune ki zaroorat nahi.
+      Example block:
+        {
+          title: "Meri Nayi Thumbnail",
+          category: "finance",
+          img: "images/work/meri-nayi-thumbnail.jpg",
+          full: "images/work-full/meri-nayi-thumbnail.jpg",
+          note: "noteFinance"
+        },
+   4. File save / commit karo. Bas — naya design website par
+      sabse pehle, full colour me dikhega.
    Dhyaan: har block ke end me comma ( , ) zaroor rakho,
    aur naam hamesha "double quotes" ke andar rakho.
    ============================================================ */
 
 var PROJECTS = [
+  {
+    title: "$1K to $1M",
+    category: "finance",
+    img: "images/work/ankit-opvs-thumbnail-1k-to-1m.jpg",
+    full: "images/work-full/ankit-opvs-thumbnail-1k-to-1m.jpg",
+    note: "noteFinance"
+  },
+  {
+    title: "Rolls-Royce Phantom — Poster",
+    category: "entertainment",
+    img: "images/work/ankit-opvs-poster-rolls-royce-phantom.jpg",
+    full: "images/work-full/ankit-opvs-poster-rolls-royce-phantom.jpg",
+    note: "noteStory",
+    shape: "poster"
+  },
   {
     title: "Solo 7 Kills — BGMI",
     category: "gaming",
@@ -72,10 +97,10 @@ var PROJECTS = [
     note: "noteGaming"
   },
   {
-    title: "This Made Me Millions",
+    title: "This Made Me Million",
     category: "finance",
-    img: "images/work/ankit-opvs-thumbnail-made-me-millions.jpg",
-    full: "images/work-full/ankit-opvs-thumbnail-made-me-millions.jpg",
+    img: "images/work/ankit-opvs-thumbnail-this-made-me-million.jpg",
+    full: "images/work-full/ankit-opvs-thumbnail-this-made-me-million.jpg",
     note: "noteFinance"
   },
   {

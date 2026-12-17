@@ -57,14 +57,8 @@
       cat.textContent = t(catKey(p.category));
       meta.appendChild(strong); meta.appendChild(cat);
       card.appendChild(thumb); card.appendChild(meta);
+      if (p.shape) card.classList.add("is-" + p.shape);
       card.addEventListener("click", function () {
-        /* pehla tap: rang dikhao; dusra tap (ya mouse click): lightbox */
-        var touchLike = window.matchMedia("(hover: none)").matches;
-        if (touchLike && !card.classList.contains("is-colour")) {
-          grid.querySelectorAll(".is-colour").forEach(function (c) { c.classList.remove("is-colour"); });
-          card.classList.add("is-colour");
-          return;
-        }
         openLightbox(visibleProjects.indexOf(i));
       });
       grid.appendChild(card);
@@ -278,6 +272,21 @@
       if (card && !card.contains(e.relatedTarget)) {
         card.querySelector(".work-thumb").style.transform = "";
       }
+    });
+    var hero = document.querySelector(".hero");
+    if (hero) {
+      hero.addEventListener("pointermove", function (e) {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+        hero.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+      });
+    }
+    grid.addEventListener("pointermove", function (e) {
+      var card = e.target.closest(".work-card");
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--cx", ((e.clientX - r.left) / r.width * 100) + "%");
+      card.style.setProperty("--cy", ((e.clientY - r.top) / r.height * 100) + "%");
     });
     document.querySelectorAll(".btn").forEach(function (btn) {
       btn.addEventListener("pointermove", function (e) {

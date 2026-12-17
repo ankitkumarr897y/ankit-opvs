@@ -2,12 +2,21 @@
   "name": "ankit opvs — Thumbnail Designer",
   "short_name": "ankit opvs",
   "description": "YouTube thumbnail design by Ankit Kumar (ankit opvs / designoholic.in), Jharkhand, India.",
-  "start_url": ".",
+  "start_url": "https://ankitopvs.vercel.app/",
   "display": "standalone",
   "background_color": "#f5f0e6",
   "theme_color": "#171410",
   "icons": [
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "images/ankit-opvs-profile.jpg", "sizes": "1000x1250", "type": "image/jpeg" }
-  ]
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "images/ankit-opvs-profile.jpg",
+      "sizes": "1000x1250",
+      "type": "image/jpeg"
+    }
+  ],
+  "scope": "https://ankitopvs.vercel.app/"
 }
