@@ -1,15 +1,15 @@
-# ankit opvs — Thumbnail Designer & Graphic Designer
+# Ankit opvs — Thumbnail Designer & Graphic Designer
 
 **Live portfolio: https://ankitopvs.vercel.app/**
 
-Official portfolio of **ankit opvs** (Ankit Kumar), a freelance graphic designer from Jharkhand, India, specialising in YouTube thumbnail design — gaming, finance/business and entertainment/challenge thumbnails, plus poster design. Premium animated portfolio in 5 languages (English, Hindi, Spanish, French, German) with 4 themes (White, Black, Premium Ivory, Premium Obsidian Gold). All work is shown in full colour and original quality.
+Official portfolio of **Ankit opvs** (Ankit Kumar), a freelance graphic designer from Jharkhand, India, specialising in YouTube thumbnail design — gaming, finance/business and entertainment/challenge thumbnails, plus poster design. Premium animated portfolio in 5 languages (English, Hindi, Spanish, French, German) with 4 themes (White, Black, Premium Ivory, Premium Obsidian Gold). All work is shown in full colour and original quality.
 
-Also known as: ankitopvs, designoholic.in, designoholicin, Ankit Graphics Studio, Ankiit Kumaar.
+Also known as: Ankit, opvs, ankitopvs, designoholic.in, designoholicin, Ankit Graphics Studio, Ankiit Kumaar.
 
 ## Hire / contact
 
 - Portfolio: https://ankitopvs.vercel.app/
-- Telegram: https://t.me/ankit_graphic_studio
+- Telegram: https://t.me/Ankit_opvs
 - WhatsApp (chat only, no calls): https://wa.me/919507032624
 - LinkedIn: https://www.linkedin.com/in/ankiit-kumaar-899852456
 - Instagram: https://www.instagram.com/designoholic.in

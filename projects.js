@@ -37,7 +37,8 @@ var PROJECTS = [
     category: "finance",
     img: "images/work/ankit-opvs-thumbnail-1k-to-1m.jpg",
     full: "images/work-full/ankit-opvs-thumbnail-1k-to-1m.jpg",
-    note: "noteFinance"
+    note: "noteFinance",
+    shape: "wide"
   },
   {
     title: "Rolls-Royce Phantom — Poster",

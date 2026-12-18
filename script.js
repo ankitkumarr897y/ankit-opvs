@@ -4,11 +4,11 @@
 
   var LANGS = ["en", "hi", "es", "fr", "de"];
   var TITLES = {
-    en: "ankit opvs — Thumbnail Designer & Graphic Designer, Jharkhand, India",
-    hi: "ankit opvs — थंबनेल डिज़ाइनर और ग्राफ़िक डिज़ाइनर, झारखंड, भारत",
-    es: "ankit opvs — Diseñador de miniaturas y diseñador gráfico, Jharkhand, India",
-    fr: "ankit opvs — Designer de miniatures et graphiste, Jharkhand, Inde",
-    de: "ankit opvs — Thumbnail-Designer & Grafikdesigner, Jharkhand, Indien"
+    en: "Ankit opvs — Thumbnail Designer & Graphic Designer, Jharkhand, India",
+    hi: "Ankit opvs — थंबनेल डिज़ाइनर और ग्राफ़िक डिज़ाइनर, झारखंड, भारत",
+    es: "Ankit opvs — Diseñador de miniaturas y diseñador gráfico, Jharkhand, India",
+    fr: "Ankit opvs — Designer de miniatures et graphiste, Jharkhand, Inde",
+    de: "Ankit opvs — Thumbnail-Designer & Grafikdesigner, Jharkhand, Indien"
   };
   var currentLang = "en";
   var currentFilter = "all";
@@ -45,7 +45,7 @@
       thumb.className = "work-thumb";
       var img = document.createElement("img");
       img.src = p.img;
-      img.alt = p.title + " — thumbnail design by ankit opvs";
+      img.alt = p.title + " — thumbnail design by Ankit opvs";
       img.loading = "lazy";
       img.width = 800; img.height = 450;
       thumb.appendChild(img);
@@ -86,7 +86,7 @@
     var p = PROJECTS[visibleProjects[lbIndex]];
     if (!p) return;
     lbImg.src = p.full;
-    lbImg.alt = p.title + " — thumbnail design by ankit opvs";
+    lbImg.alt = p.title + " — thumbnail design by Ankit opvs";
     document.getElementById("lbTitle").textContent = p.title;
     document.getElementById("lbCat").textContent = t(catKey(p.category));
     document.getElementById("lbDesc").textContent = t(p.note);
@@ -141,6 +141,12 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.getAttribute("data-i18n"));
     });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+    });
+    var sb = document.getElementById("searchBtn");
+    if (sb) sb.setAttribute("aria-label", t("searchLabel"));
+    if (window.__updateSoundLabel) window.__updateSoundLabel();
     select.value = lang;
     document.querySelectorAll(".theme-btn").forEach(function (b) { b.setAttribute("aria-label", t("themeLabel")); });
     document.querySelectorAll(".theme-menu,.theme-mobile-row").forEach(function (m) { m.setAttribute("aria-label", t("themeLabel")); });
@@ -150,6 +156,8 @@
     try { localStorage.setItem("ankit-opvs-lang", lang); } catch (e) {}
     renderWork();
     if (!lb.hidden) showLb();
+    var st = document.getElementById("formStatus");
+    if (st && st.getAttribute("data-status-key")) st.textContent = t(st.getAttribute("data-status-key"));
   }
   select.addEventListener("change", function () {
     if (reduceMotion) { applyLang(select.value); return; }
@@ -327,33 +335,47 @@
     });
   }
 
-  /* ---------- contact form: brief copy karke Telegram kholo ---------- */
+  /* ---------- contact form: Telegram DM paste / WhatsApp prefilled ---------- */
   var form = document.getElementById("briefForm");
   var status = document.getElementById("formStatus");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+  function buildBrief() {
     var data = new FormData(form);
     var name = (data.get("name") || "").toString().trim();
     var contact = (data.get("contact") || "").toString().trim();
     var type = (data.get("type") || "").toString().trim();
     var budget = (data.get("budget") || "").toString().trim();
     var message = (data.get("message") || "").toString().trim();
+    form.querySelectorAll(".is-error").forEach(function (f) { f.classList.remove("is-error"); f.removeAttribute("aria-invalid"); });
     if (!name || !contact || !message) {
+      status.setAttribute("data-status-key", "formErr");
       status.textContent = t("formErr");
-      return;
+      var firstBad = null;
+      [["name", name], ["contact", contact], ["message", message]].forEach(function (pair) {
+        if (!pair[1]) {
+          var field = form.elements[pair[0]];
+          if (field) { field.classList.add("is-error"); field.setAttribute("aria-invalid", "true"); if (!firstBad) firstBad = field; }
+        }
+      });
+      if (firstBad) firstBad.focus();
+      return null;
     }
-    var lines = [
+    return [
       "Hi Ankit, main " + name + " hoon. Thumbnail ke liye message kar raha/rahi hoon.",
       "Project: " + type,
       budget ? "Budget: " + budget : null,
       "Mera contact: " + contact,
       "",
       message
-    ].filter(function (l) { return l !== null; });
-    var brief = lines.join("\n");
+    ].filter(function (l) { return l !== null; }).join("\n");
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var brief = buildBrief();
+    if (!brief) return;
     function openTg() {
+      status.setAttribute("data-status-key", "formOk");
       status.textContent = t("formOk");
-      window.open("https://t.me/ankit_graphic_studio", "_blank", "noopener");
+      window.open("https://t.me/Ankit_opvs", "_blank", "noopener");
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(brief).then(openTg, openTg);
@@ -366,6 +388,14 @@
       document.body.removeChild(ta);
       openTg();
     }
+  });
+  var waFormBtn = document.getElementById("waFormBtn");
+  if (waFormBtn) waFormBtn.addEventListener("click", function () {
+    var brief = buildBrief();
+    if (!brief) return;
+    status.setAttribute("data-status-key", "formOkWa");
+    status.textContent = t("formOkWa");
+    window.open("https://wa.me/919507032624?text=" + encodeURIComponent(brief), "_blank", "noopener");
   });
 
   /* ---------- themes: white / black / ivory (default) / gold ---------- */
@@ -416,6 +446,191 @@
       applyTheme(btn.getAttribute("data-theme-set"), true);
       closePicker();
     });
+  });
+
+
+  /* ---------- sound effects (WebAudio, koi audio file nahi) ---------- */
+  var soundOn = true;
+  try { soundOn = localStorage.getItem("ankit-opvs-sound") !== "off"; } catch (e) {}
+  var audioCtx = null, audioUnlocked = false, lastHoverAt = 0;
+  function unlockAudio() {
+    if (audioUnlocked) { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); return; }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      audioUnlocked = true;
+    } catch (e) {}
+  }
+  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+    document.addEventListener(ev, unlockAudio, { passive: true });
+  });
+  function tone(freq, dur, gainVal, type, slideTo) {
+    if (!soundOn || !audioUnlocked || !audioCtx) return;
+    try {
+      var t0 = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(gainVal, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t0); osc.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  }
+  function sfxHover() {
+    var now = Date.now();
+    if (now - lastHoverAt < 90) return;
+    lastHoverAt = now;
+    tone(880, 0.07, 0.018, "sine", 1180);
+  }
+  function sfxClick() { tone(620, 0.09, 0.03, "triangle", 420); }
+  function sfxOpen() { tone(520, 0.14, 0.028, "sine", 880); }
+  function sfxClose() { tone(760, 0.12, 0.024, "sine", 440); }
+  function sfxSwitch() { tone(700, 0.08, 0.022, "triangle", 980); setTimeout(function(){ tone(980, 0.08, 0.018, "triangle", 1240); }, 60); }
+  var soundBtn = document.getElementById("soundBtn");
+  function updateSoundLabel() {
+    if (!soundBtn) return;
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    soundBtn.setAttribute("aria-label", t(soundOn ? "soundOn" : "soundOff"));
+    var onI = soundBtn.querySelector(".sound-on-icon");
+    var offI = soundBtn.querySelector(".sound-off-icon");
+    if (onI) onI.hidden = !soundOn;
+    if (offI) offI.hidden = soundOn;
+  }
+  window.__updateSoundLabel = updateSoundLabel;
+  updateSoundLabel();
+  if (soundBtn) soundBtn.addEventListener("click", function () {
+    soundOn = !soundOn;
+    try { localStorage.setItem("ankit-opvs-sound", soundOn ? "on" : "off"); } catch (e) {}
+    updateSoundLabel();
+    if (soundOn) { unlockAudio(); sfxSwitch(); }
+  });
+  if (finePointer) {
+    document.addEventListener("pointerover", function (e) {
+      if (e.target.closest(".socials a,.btn,.nav-links a,.work-card,.filter,.about-links a,.footer-links a,.icon-btn,.theme-btn,.lang-wrap select,.faq-list summary,.included li,.tools li")) sfxHover();
+    }, { passive: true });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#soundBtn")) return;
+    if (e.target.closest(".lb-close")) { sfxClose(); return; }
+    if (e.target.closest(".work-card")) { sfxOpen(); return; }
+    if (e.target.closest("[data-theme-set]") || e.target.closest("#langSelect")) { sfxSwitch(); return; }
+    if (e.target.closest("a,button,summary")) sfxClick();
+  });
+  select.addEventListener("change", sfxSwitch);
+
+  /* ---------- search: work + sections + FAQ ---------- */
+  var searchOverlay = document.getElementById("searchOverlay");
+  var searchInput = document.getElementById("searchInput");
+  var searchResults = document.getElementById("searchResults");
+  var searchEmpty = document.getElementById("searchEmpty");
+  var searchItems = [], searchActive = -1, searchReturnFocus = null;
+  function buildSearchIndex() {
+    var items = [];
+    PROJECTS.forEach(function (p, i) {
+      items.push({ kind: "work", label: p.title, sub: t(catKey(p.category)), hay: (p.title + " " + p.category + " " + t(catKey(p.category)) + " thumbnail poster design").toLowerCase(), project: i });
+    });
+    [["work","workTitle"],["services","servTitle"],["process","procTitle"],["about","aboutTitle"],["quote","quoteTitle"],["faq","faqTitle"],["contact","contactTitle"]].forEach(function (pair) {
+      items.push({ kind: "section", label: t(pair[1]), sub: t("searchSection"), hay: (t(pair[1]) + " " + pair[0] + " price quote cost hire contact telegram whatsapp").toLowerCase(), target: pair[0] });
+    });
+    document.querySelectorAll(".faq-list details").forEach(function (d, i) {
+      var q = d.querySelector("summary").textContent;
+      items.push({ kind: "faq", label: q, sub: t("searchFaq"), hay: (q + " " + d.querySelector("p").textContent).toLowerCase(), faq: i });
+    });
+    [["serv1Title","serv1Body"],["serv2Title","serv2Body"],["serv3Title","serv3Body"]].forEach(function (pair) {
+      items.push({ kind: "section", label: t(pair[0]), sub: t("searchSection"), hay: (t(pair[0]) + " " + t(pair[1])).toLowerCase(), target: "services" });
+    });
+    return items;
+  }
+  function renderSearch(q) {
+    q = (q || "").trim().toLowerCase();
+    var all = buildSearchIndex();
+    searchItems = q ? all.filter(function (it) {
+      return q.split(/\s+/).every(function (w) { return it.hay.indexOf(w) !== -1 || it.label.toLowerCase().indexOf(w) !== -1; });
+    }) : all.slice(0, 8);
+    searchActive = searchItems.length ? 0 : -1;
+    searchResults.innerHTML = "";
+    searchItems.forEach(function (it, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "search-item" + (i === searchActive ? " is-active" : "");
+      b.setAttribute("role", "option");
+      var kind = it.kind === "work" ? t("searchWork") : it.sub;
+      b.innerHTML = "";
+      var strong = document.createElement("strong"); strong.textContent = it.label;
+      var span = document.createElement("span"); span.textContent = kind;
+      b.appendChild(strong); b.appendChild(span);
+      b.addEventListener("click", function () { chooseSearch(i); });
+      b.addEventListener("pointerenter", function () { setSearchActive(i); });
+      searchResults.appendChild(b);
+    });
+    searchEmpty.hidden = searchItems.length > 0;
+  }
+  function setSearchActive(i) {
+    searchActive = i;
+    searchResults.querySelectorAll(".search-item").forEach(function (el, j) {
+      el.classList.toggle("is-active", j === i);
+      if (j === i) el.scrollIntoView({ block: "nearest" });
+    });
+  }
+  function chooseSearch(i) {
+    var it = searchItems[i];
+    if (!it) return;
+    closeSearch();
+    if (it.kind === "work") {
+      currentFilter = "all";
+      document.querySelectorAll(".filter").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-filter") === "all"); });
+      renderWork();
+      document.getElementById("work").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      setTimeout(function () { openLightbox(visibleProjects.indexOf(it.project)); }, reduceMotion ? 0 : 350);
+    } else if (it.kind === "faq") {
+      var d = document.querySelectorAll(".faq-list details")[it.faq];
+      if (d) { d.open = true; d.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }
+    } else {
+      var el = document.getElementById(it.target);
+      if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    }
+  }
+  function openSearch() {
+    searchReturnFocus = document.activeElement;
+    searchOverlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    navLinks.classList.remove("is-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    renderSearch("");
+    searchInput.value = "";
+    setTimeout(function () { searchInput.focus(); }, 30);
+    sfxOpen();
+  }
+  function closeSearch() {
+    if (searchOverlay.hidden) return;
+    searchOverlay.hidden = true;
+    document.body.style.overflow = "";
+    sfxClose();
+    if (searchReturnFocus) searchReturnFocus.focus();
+  }
+  ["searchBtn", "searchBtnMobile"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", openSearch);
+  });
+  document.getElementById("searchClose").addEventListener("click", closeSearch);
+  searchOverlay.addEventListener("click", function (e) { if (e.target === searchOverlay) closeSearch(); });
+  searchInput.addEventListener("input", function () { renderSearch(searchInput.value); });
+  document.addEventListener("keydown", function (e) {
+    var typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement && document.activeElement.tagName || "");
+    if ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+      e.preventDefault(); openSearch(); return;
+    }
+    if (searchOverlay.hidden) return;
+    if (e.key === "Escape") closeSearch();
+    else if (e.key === "ArrowDown") { e.preventDefault(); if (searchItems.length) setSearchActive((searchActive + 1) % searchItems.length); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (searchItems.length) setSearchActive((searchActive - 1 + searchItems.length) % searchItems.length); }
+    else if (e.key === "Enter" && document.activeElement === searchInput) { e.preventDefault(); chooseSearch(searchActive); }
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
