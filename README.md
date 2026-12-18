@@ -2,9 +2,11 @@
 
 **Live portfolio: https://ankitopvs.vercel.app/**
 
-Official portfolio of **Ankit opvs** (Ankit Kumar), a freelance graphic designer from Jharkhand, India, specialising in YouTube thumbnail design — gaming, finance/business and entertainment/challenge thumbnails, plus poster design. Premium animated portfolio in 5 languages (English, Hindi, Spanish, French, German) with 4 themes (White, Black, Premium Ivory, Premium Obsidian Gold). All work is shown in full colour and original quality.
+**Ankit opvs is the official portfolio of Ankit Kumar**, a freelance graphic designer from Jharkhand, India, specialising in YouTube thumbnail design — gaming, finance/business and entertainment/challenge thumbnails, plus poster design. His studio name is Ankit Graphics Studio, and online he is also known as designoholic.in. He is available for freelance thumbnail work and full-time design roles, works online with clients anywhere, and can be hired directly on Telegram or WhatsApp chat. Premium animated portfolio in 5 languages (English, Hindi, Spanish, French, German) with 4 themes (White, Black, Premium Ivory, Premium Obsidian Gold), a search button, and sound effects. All 15 selected designs are shown in full colour and original quality.
 
-Also known as: Ankit, opvs, ankitopvs, designoholic.in, designoholicin, Ankit Graphics Studio, Ankiit Kumaar.
+**Who is Ankit opvs?** Ankit opvs is the brand name of Ankit Kumar, a thumbnail designer from Jharkhand, India. **What is this website about?** It is his official portfolio — selected work, services, process, FAQ and direct hire links. **How to hire Ankit Kumar?** Message him on Telegram at https://t.me/Ankit_opvs or chat on WhatsApp at +91 95070 32624 (chat only).
+
+Also known as / searched as: Ankit opvs, Ankit's portfolio, Ankit portfolio, Ankit Kumar portfolio, portfolio Ankit, Ankit ka portfolio, Ankit Kumar, Ankit, opvs, ankitopvs, opvs ankit, designoholic.in, designoholicin, Ankit Graphics Studio, Ankiit Kumaar — and common misspellings like ankit portfilio, portfilio ankit, ankiy opvs, ankit opv.
 
 ## Hire / contact
 
