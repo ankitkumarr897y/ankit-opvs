@@ -786,3 +786,32 @@ html{scrollbar-color:var(--accent) var(--paper-2)}
 .search-empty{margin:16px 4px 8px;font-weight:700;color:var(--ink-soft)}
 @media (prefers-reduced-motion:reduce){.search-overlay,.search-panel{animation:none}.icon-btn{transition:none}.icon-btn:hover{transform:none}}
 .icon-btn svg[hidden]{display:none !important}
+
+/* ===== 2026-12-19: new logo + profile, human-crafted polish ===== */
+/* Orange A logo: square 1:1, saaf chip, halki si hover harkat — koi heavy glow nahi */
+.brand .brand-logo{width:38px;height:38px;aspect-ratio:1/1;object-fit:contain;border-radius:10px;
+  box-shadow:0 2px 8px rgba(23,20,16,.18);animation:logoIn .6s var(--ease) both}
+.footer .brand .brand-logo{width:40px;height:40px}
+@keyframes logoIn{from{opacity:0;transform:translateY(-6px) rotate(-4deg)}to{opacity:1;transform:none}}
+.brand:hover .brand-logo{transform:rotate(-5deg) scale(1.07);box-shadow:0 6px 16px rgba(242,101,34,.35)}
+.brand:active .brand-logo{transform:scale(.96)}
+/* Profile photo: exact 4:5, koi crop nahi — patli orange kinari + kagaz jaisi parat */
+.hero-photo img,.about-photo img{object-fit:cover;object-position:center}
+.hero-photo img{box-shadow:0 0 0 1px rgba(242,101,34,.55),18px 18px 0 var(--paper-2),18px 18px 0 1px var(--line)}
+.about-photo img{box-shadow:0 0 0 1px rgba(242,101,34,.45),-16px 16px 0 var(--paper),-16px 16px 0 1px var(--line)}
+.hero-photo::after{border-color:rgba(242,101,34,.5)}
+/* Section heading ke neeche chhoti orange rekha, reveal par badhti hai */
+.section h2{position:relative}
+.section h2::after{content:"";display:block;width:54px;height:4px;border-radius:99px;margin-top:14px;
+  background:#f26522;transform-origin:left;animation:ruleIn .8s var(--ease) both}
+@keyframes ruleIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Button par halki shine, zyada show-off nahi */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);
+  transform:translateX(-120%);transition:transform .6s var(--ease);pointer-events:none}
+.btn:hover::after{transform:translateX(120%)}
+@media (prefers-reduced-motion:reduce){
+  .brand .brand-logo,.section h2::after{animation:none}
+  .brand:hover .brand-logo{transform:none}
+  .btn::after{display:none}
+}
