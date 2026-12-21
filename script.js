@@ -4,11 +4,11 @@
 
   var LANGS = ["en", "hi", "es", "fr", "de"];
   var TITLES = {
-    en: "Ankit opvs — Thumbnail & Website Designer, Jharkhand, India",
-    hi: "Ankit opvs — थंबनेल और वेबसाइट डिज़ाइनर, झारखंड, भारत",
-    es: "Ankit opvs — Diseñador de miniaturas y sitios web, Jharkhand, India",
-    fr: "Ankit opvs — Designer de miniatures et de sites web, Jharkhand, Inde",
-    de: "Ankit opvs — Thumbnail- & Webdesigner, Jharkhand, Indien"
+    en: "Ankit opvs — Graphic Designer in Giridih | Thumbnail & Website Designer, Giridih, Jharkhand, India",
+    hi: "Ankit opvs — गिरिडीह में ग्राफ़िक डिज़ाइनर | थंबनेल और वेबसाइट डिज़ाइनर, गिरिडीह, झारखंड, भारत",
+    es: "Ankit opvs — Diseñador gráfico en Giridih | Miniaturas y sitios web, Giridih, Jharkhand, India",
+    fr: "Ankit opvs — Graphiste à Giridih | Miniatures et sites web, Giridih, Jharkhand, Inde",
+    de: "Ankit opvs — Grafikdesigner in Giridih | Thumbnail- & Webdesigner, Giridih, Jharkhand, Indien"
   };
   var currentLang = "en";
   var currentFilter = "all";
@@ -544,17 +544,17 @@
       items.push({ kind: "work", label: p.title, sub: t(catKey(p.category)), hay: (p.title + " " + p.category + " " + t(catKey(p.category)) + " thumbnail poster design").toLowerCase(), project: i });
     });
     [["work","workTitle"],["services","servTitle"],["process","procTitle"],["about","aboutTitle"],["pricing","priceTitle"],["quote","quoteTitle"],["faq","faqTitle"],["contact","contactTitle"]].forEach(function (pair) {
-      items.push({ kind: "section", label: t(pair[1]), sub: t("searchSection"), hay: (t(pair[1]) + " " + pair[0] + " price quote cost hire contact telegram whatsapp").toLowerCase(), target: pair[0] });
+      items.push({ kind: "section", label: t(pair[1]), sub: t("searchSection"), hay: (t(pair[1]) + " " + pair[0] + " price quote cost hire contact telegram whatsapp giridih graphic designer best design jharkhand").toLowerCase(), target: pair[0] });
     });
     document.querySelectorAll(".faq-list details").forEach(function (d, i) {
       var q = d.querySelector("summary").textContent;
       items.push({ kind: "faq", label: q, sub: t("searchFaq"), hay: (q + " " + d.querySelector("p").textContent).toLowerCase(), faq: i });
     });
     [["serv1Title","serv1Body"],["serv2Title","serv2Body"],["serv3Title","serv3Body"],["serv4Title","serv4Body"]].forEach(function (pair) {
-      items.push({ kind: "section", label: t(pair[0]), sub: t("searchSection"), hay: (t(pair[0]) + " " + t(pair[1]) + " website web design hotel banquet cafe café shop business site").toLowerCase(), target: "services" });
+      items.push({ kind: "section", label: t(pair[0]), sub: t("searchSection"), hay: (t(pair[0]) + " " + t(pair[1]) + " website web design hotel banquet cafe café shop business site giridih graphic designer thumbnail").toLowerCase(), target: "services" });
     });
     items.push({ kind: "section", label: "Basic Plan — ₹12,999", sub: t("navPricing"), hay: "website price plan basic plan 12999 19000 cost rate charges website banane ka price maintenance", target: "pricing" });
-    items.push({ kind: "section", label: "Premium Max — ₹22,999", sub: t("navPricing"), hay: "website price plan premium max 22999 44999 best value cost rate charges website banane ka price maintenance 549", target: "pricing" });
+    items.push({ kind: "section", label: "Premium Max — ₹19,999", sub: t("navPricing"), hay: "website price plan premium max 19999 44999 christmas new year offer best value cost rate charges website banane ka price maintenance 549", target: "pricing" });
     return items;
   }
   function renderSearch(q) {
