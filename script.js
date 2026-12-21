@@ -4,11 +4,11 @@
 
   var LANGS = ["en", "hi", "es", "fr", "de"];
   var TITLES = {
-    en: "Ankit opvs — Thumbnail Designer & Graphic Designer, Jharkhand, India",
-    hi: "Ankit opvs — थंबनेल डिज़ाइनर और ग्राफ़िक डिज़ाइनर, झारखंड, भारत",
-    es: "Ankit opvs — Diseñador de miniaturas y diseñador gráfico, Jharkhand, India",
-    fr: "Ankit opvs — Designer de miniatures et graphiste, Jharkhand, Inde",
-    de: "Ankit opvs — Thumbnail-Designer & Grafikdesigner, Jharkhand, Indien"
+    en: "Ankit opvs — Thumbnail & Website Designer, Jharkhand, India",
+    hi: "Ankit opvs — थंबनेल और वेबसाइट डिज़ाइनर, झारखंड, भारत",
+    es: "Ankit opvs — Diseñador de miniaturas y sitios web, Jharkhand, India",
+    fr: "Ankit opvs — Designer de miniatures et de sites web, Jharkhand, Inde",
+    de: "Ankit opvs — Thumbnail- & Webdesigner, Jharkhand, Indien"
   };
   var currentLang = "en";
   var currentFilter = "all";
@@ -192,7 +192,7 @@
   });
 
   /* ---------- active section + reveal ---------- */
-  var sections = ["work", "services", "process", "about", "quote", "faq", "contact"];
+  var sections = ["work", "services", "process", "about", "pricing", "quote", "faq", "contact"];
   var navMap = {};
   navLinks.querySelectorAll("a").forEach(function (a) {
     navMap[a.getAttribute("href").slice(1)] = a;
@@ -334,6 +334,14 @@
       });
     });
   }
+
+  /* ---------- pricing plan buttons: form me plan pehle se chun do ---------- */
+  document.querySelectorAll("[data-plan]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var sel = document.querySelector('#briefForm select[name="type"]');
+      if (sel) sel.value = a.getAttribute("data-plan");
+    });
+  });
 
   /* ---------- contact form: Telegram DM paste / WhatsApp prefilled ---------- */
   var form = document.getElementById("briefForm");
@@ -535,16 +543,18 @@
     PROJECTS.forEach(function (p, i) {
       items.push({ kind: "work", label: p.title, sub: t(catKey(p.category)), hay: (p.title + " " + p.category + " " + t(catKey(p.category)) + " thumbnail poster design").toLowerCase(), project: i });
     });
-    [["work","workTitle"],["services","servTitle"],["process","procTitle"],["about","aboutTitle"],["quote","quoteTitle"],["faq","faqTitle"],["contact","contactTitle"]].forEach(function (pair) {
+    [["work","workTitle"],["services","servTitle"],["process","procTitle"],["about","aboutTitle"],["pricing","priceTitle"],["quote","quoteTitle"],["faq","faqTitle"],["contact","contactTitle"]].forEach(function (pair) {
       items.push({ kind: "section", label: t(pair[1]), sub: t("searchSection"), hay: (t(pair[1]) + " " + pair[0] + " price quote cost hire contact telegram whatsapp").toLowerCase(), target: pair[0] });
     });
     document.querySelectorAll(".faq-list details").forEach(function (d, i) {
       var q = d.querySelector("summary").textContent;
       items.push({ kind: "faq", label: q, sub: t("searchFaq"), hay: (q + " " + d.querySelector("p").textContent).toLowerCase(), faq: i });
     });
-    [["serv1Title","serv1Body"],["serv2Title","serv2Body"],["serv3Title","serv3Body"]].forEach(function (pair) {
-      items.push({ kind: "section", label: t(pair[0]), sub: t("searchSection"), hay: (t(pair[0]) + " " + t(pair[1])).toLowerCase(), target: "services" });
+    [["serv1Title","serv1Body"],["serv2Title","serv2Body"],["serv3Title","serv3Body"],["serv4Title","serv4Body"]].forEach(function (pair) {
+      items.push({ kind: "section", label: t(pair[0]), sub: t("searchSection"), hay: (t(pair[0]) + " " + t(pair[1]) + " website web design hotel banquet cafe café shop business site").toLowerCase(), target: "services" });
     });
+    items.push({ kind: "section", label: "Basic Plan — ₹12,999", sub: t("navPricing"), hay: "website price plan basic plan 12999 19000 cost rate charges website banane ka price maintenance", target: "pricing" });
+    items.push({ kind: "section", label: "Premium Max — ₹22,999", sub: t("navPricing"), hay: "website price plan premium max 22999 44999 best value cost rate charges website banane ka price maintenance 549", target: "pricing" });
     return items;
   }
   function renderSearch(q) {

@@ -1,12 +1,22 @@
-# Ankit opvs — Thumbnail Designer & Graphic Designer
+# Ankit opvs — Thumbnail & Website Designer
 
 **Live portfolio: https://ankitopvs.vercel.app/**
 
-**Ankit opvs is the official portfolio of Ankit Kumar**, a freelance graphic designer from Jharkhand, India, specialising in YouTube thumbnail design — gaming, finance/business and entertainment/challenge thumbnails, plus poster design. His studio name is Ankit Graphics Studio, and online he is also known as designoholic.in. He is available for freelance thumbnail work and full-time design roles, works online with clients anywhere, and can be hired directly on Telegram or WhatsApp chat. Premium animated portfolio in 5 languages (English, Hindi, Spanish, French, German) with 4 themes (White, Black, Premium Ivory, Premium Obsidian Gold), a search button, and sound effects. All 15 selected designs are shown in full colour and original quality.
+**Ankit opvs is the official portfolio of Ankit Kumar Verma**, a freelance thumbnail and website designer from Jharkhand, India, specialising in YouTube thumbnail design — gaming, finance/business and entertainment/challenge thumbnails, plus poster design — and premium websites for hotels, banquet halls, cafés and shops. His studio name is Ankit Graphics Studio, and online he is also known as designoholic.in. He is available for freelance thumbnail and website work and full-time design roles, works online with clients anywhere, and can be hired directly on Telegram or WhatsApp chat. Premium animated portfolio in 5 languages (English, Hindi, Spanish, French, German) with 4 themes (White, Black, Premium Ivory, Premium Obsidian Gold), a search button, and sound effects. All 15 selected designs are shown in full colour and original quality.
 
-**Who is Ankit opvs?** Ankit opvs is the brand name of Ankit Kumar, a thumbnail designer from Jharkhand, India. **What is this website about?** It is his official portfolio — selected work, services, process, FAQ and direct hire links. **How to hire Ankit Kumar?** Message him on Telegram at https://t.me/Ankit_opvs or chat on WhatsApp at +91 95070 32624 (chat only).
+**Who is Ankit opvs?** Ankit opvs is the brand name of Ankit Kumar Verma, a thumbnail and website designer from Jharkhand, India. **What is this website about?** It is his official portfolio — selected work, services, process, FAQ and direct hire links. **How to hire Ankit Kumar?** Message him on Telegram at https://t.me/Ankit_opvs or chat on WhatsApp at +91 95070 32624 (chat only).
+
+People searching for a **thumbnail designer** or **website designer** — including searches like best thumbnail designer, YouTube thumbnail designer, best website designer, business website designer, hotel website designer, banquet hall website, cafe website, shop website, thumbnail banane wala, website banane wala, website banwana hai, website banane wala Giridih / Jharkhand — can find Ankit Kumar (Ankit opvs) here: a freelance thumbnail and website designer from Jharkhand, India, hireable on Telegram or WhatsApp chat. ("Best" is a search word people type, not a ranking claim.)
 
 Also known as / searched as: Ankit opvs, Ankit's portfolio, Ankit portfolio, Ankit Kumar portfolio, portfolio Ankit, Ankit ka portfolio, Ankit Kumar, Ankit, opvs, ankitopvs, opvs ankit, designoholic.in, designoholicin, Ankit Graphics Studio, Ankiit Kumaar — and common misspellings like ankit portfilio, portfilio ankit, ankiy opvs, ankit opv.
+
+## Website plans
+
+- **Basic Plan — ₹12,999** (was ₹19,000): premium homepage, services/menu/gallery sections, Call + WhatsApp enquiry button, social links, address + Google Maps, mobile-friendly design.
+- **Premium Max — ₹22,999** (was ₹44,999, best value): everything in Basic Plan, plus AI assistant button, multi-language, premium themes, enquiry form, Google SEO setup, 1 month free updates.
+- **Monthly maintenance (optional) — ₹549/month.**
+- Kuch advance payment lagega, jisse trust bana rahega. Baaki website ready hone par. Domain + hosting separate, in the owner's name.
+- Details: https://ankitopvs.vercel.app/#pricing — thumbnail pricing is quoted per project on Telegram.
 
 ## Hire / contact
 
