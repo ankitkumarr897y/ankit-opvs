@@ -15,7 +15,7 @@
 ## Website plans
 
 - **Basic Plan — ₹12,999** (was ₹19,000): premium homepage, services/menu/gallery sections, Call + WhatsApp enquiry button, social links, address + Google Maps, mobile-friendly design.
-- **Premium Max — ₹19,999** (was ₹44,999, 56% off, best value; Christmas & New Year Offer, valid till 2 January 2027, 11:59 PM): everything in Basic Plan, plus AI assistant button, multi-language, premium themes, enquiry form, Google SEO setup, 1 month free updates.
+- **Premium Max — ₹19,999** (was ₹44,999, 56% off, best value; Christmas & New Year Offer, valid till 2 January 2027, 11:59 PM; regular price ₹22,999 after the offer): everything in Basic Plan, plus AI assistant button, multi-language, premium themes, enquiry form, Google SEO setup, 1 month free updates.
 - **Monthly maintenance (optional) — ₹549/month.**
 - Kuch advance payment lagega, jisse trust bana rahega. Baaki website ready hone par. Domain + hosting separate, in the owner's name.
 - Details: https://ankitopvs.vercel.app/#pricing — thumbnail pricing is quoted per project on Telegram.
