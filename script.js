@@ -4,11 +4,11 @@
 
   var LANGS = ["en", "hi", "es", "fr", "de"];
   var TITLES = {
-    en: "Ankit opvs — Graphic Designer in Giridih | Thumbnail & Website Designer, Giridih, Jharkhand, India",
-    hi: "Ankit opvs — गिरिडीह में ग्राफ़िक डिज़ाइनर | थंबनेल और वेबसाइट डिज़ाइनर, गिरिडीह, झारखंड, भारत",
-    es: "Ankit opvs — Diseñador gráfico en Giridih | Miniaturas y sitios web, Giridih, Jharkhand, India",
-    fr: "Ankit opvs — Graphiste à Giridih | Miniatures et sites web, Giridih, Jharkhand, Inde",
-    de: "Ankit opvs — Grafikdesigner in Giridih | Thumbnail- & Webdesigner, Giridih, Jharkhand, Indien"
+    en: "Ankit opvs | Graphic & Website Designer in Giridih",
+    hi: "Ankit opvs | गिरिडीह में ग्राफ़िक और वेबसाइट डिज़ाइनर",
+    es: "Ankit opvs | Diseñador gráfico y web en Giridih",
+    fr: "Ankit opvs | Graphiste et webdesigner à Giridih",
+    de: "Ankit opvs | Grafik- und Webdesigner in Giridih"
   };
   var currentLang = "en";
   var currentFilter = "all";
@@ -45,9 +45,9 @@
       thumb.className = "work-thumb";
       var img = document.createElement("img");
       img.src = p.img;
-      img.alt = p.title + " — thumbnail design by Ankit opvs";
+      img.alt = (currentLang === "hi" && p.altHi) ? p.altHi : (p.alt || p.title);
       img.loading = "lazy";
-      img.width = 800; img.height = 450;
+      img.width = p.w || 800; img.height = p.h || 450;
       thumb.appendChild(img);
       var meta = document.createElement("span");
       meta.className = "work-meta";
@@ -86,7 +86,7 @@
     var p = PROJECTS[visibleProjects[lbIndex]];
     if (!p) return;
     lbImg.src = p.full;
-    lbImg.alt = p.title + " — thumbnail design by Ankit opvs";
+    lbImg.alt = (currentLang === "hi" && p.altHi) ? p.altHi : (p.alt || p.title);
     document.getElementById("lbTitle").textContent = p.title;
     document.getElementById("lbCat").textContent = t(catKey(p.category));
     document.getElementById("lbDesc").textContent = t(p.note);
@@ -555,10 +555,18 @@
     });
     items.push({ kind: "section", label: "Basic Plan — ₹12,999", sub: t("navPricing"), hay: "website price plan basic plan 12999 19000 cost rate charges website banane ka price maintenance", target: "pricing" });
     items.push({ kind: "section", label: "Premium Max — ₹19,999", sub: t("navPricing"), hay: "website price plan premium max 19999 44999 christmas new year offer best value cost rate charges website banane ka price maintenance 549", target: "pricing" });
+    items.push({ kind: "section", label: "Ankit opvs — Ankit Kumar Verma", sub: t("searchSection"), target: "about", hay: "ankit opvs ankitopvs ankit kumar verma ankiit kumaar ankit graphics studio designoholic.in portfolio graphic designer giridih jharkhand thumbnail website" });
     return items;
   }
   function renderSearch(q) {
-    q = (q || "").trim().toLowerCase();
+    q = (q || "").trim().toLowerCase()
+      .replace(/\b(?:ankit[ ._-]*(?:opvs|ovps|opv|ops|opvz)|ankti opvs)\b/g, "ankit opvs")
+      .replace(/\b(?:portfilio|portfoilo|protfolio|portfoliyo)\b/g, "portfolio")
+      .replace(/\b(?:giridh|girdih|giridhi|giridi|giridihh)\b/g, "giridih")
+      .replace(/\b(?:thumnail|tumbnail|thambnail|thumbnil|thumb nail|thumbnel)\b/g, "thumbnail")
+      .replace(/\b(?:webiste|wesbite|websit|web site)\b/g, "website")
+      .replace(/\b(?:desiner|desginer|desinger)\b/g, "designer")
+      .replace(/\b(?:grapic|grafic|grafik)\b/g, "graphic");
     var all = buildSearchIndex();
     searchItems = q ? all.filter(function (it) {
       return q.split(/\s+/).every(function (w) { return it.hay.indexOf(w) !== -1 || it.label.toLowerCase().indexOf(w) !== -1; });
