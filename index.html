@@ -45,6 +45,7 @@
 <link rel="icon" href="images/ankit-opvs-logo.png" type="image/png" sizes="1254x1254">
 <link rel="apple-touch-icon" href="images/ankit-opvs-logo.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Ankit opvs — AI-readable site summary">
 <meta name="theme-color" id="themeColor" content="#f5f0e6">
 <script>
 /* Theme paint se pehle lagao — galat theme ki flash nahi aayegi.
@@ -55,7 +56,7 @@ document.documentElement.setAttribute("data-theme",t);
 var colors={white:"#ffffff",black:"#000000",ivory:"#f5f0e6",gold:"#100e0a"};
 var meta=document.getElementById("themeColor");if(meta)meta.setAttribute("content",colors[t]);})();
 </script>
-<link rel="preload" as="image" href="images/ankit-opvs-profile.jpg">
+<link rel="preload" as="image" href="images/ankit-opvs-profile.jpg" media="(min-width: 861px)">
 <link rel="stylesheet" href="styles.css">
 <noscript><style>.reveal,.hero-copy>*,.hero-photo figcaption,.socials li,.included li,.tools li,.quote-points li,.plan-feats li{opacity:1 !important;transform:none !important}.hero-photo img,.about-photo img{clip-path:none !important}</style></noscript>
 <script type="application/ld+json">
@@ -108,11 +109,39 @@ var meta=document.getElementById("themeColor");if(meta)meta.setAttribute("conten
       "name": "Ankit opvs",
       "logo": "https://ankitopvs.vercel.app/images/ankit-opvs-logo.png",
       "description": "Ankit opvs is the official portfolio and freelance design service of Ankit Kumar Verma (Ankit Graphics Studio), a graphic, thumbnail and website designer in Giridih, Jharkhand, India, specialising in YouTube thumbnail design — gaming, finance/business and entertainment/challenge thumbnails — and premium websites for hotels, banquet halls, cafés and shops. Available for freelance work and full-time design roles; hire via Telegram at t.me/Ankit_opvs or WhatsApp chat.",
-      "serviceType": [
-        "YouTube thumbnail design",
-        "Business website design",
-        "Graphic design"
-      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Design services by Ankit opvs",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "YouTube thumbnail design",
+              "provider": { "@id": "https://ankitopvs.vercel.app/#studio" },
+              "areaServed": "Worldwide (online)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business website design",
+              "provider": { "@id": "https://ankitopvs.vercel.app/#studio" },
+              "areaServed": "Giridih, Jharkhand, India"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Graphic design",
+              "provider": { "@id": "https://ankitopvs.vercel.app/#studio" },
+              "areaServed": "Giridih, Jharkhand, India"
+            }
+          }
+        ]
+      },
       "alternateName": "Ankit Graphics Studio",
       "url": "https://ankitopvs.vercel.app/",
       "image": "https://ankitopvs.vercel.app/images/ankit-opvs-profile.jpg",
@@ -508,7 +537,7 @@ var meta=document.getElementById("themeColor");if(meta)meta.setAttribute("conten
       </ul>
       <p class="hero-note" data-i18n="heroNote">All the profiles above are mine — check any of them. WhatsApp is chat only, please no calls.</p>
     </div>
-    <figure class="hero-photo reveal">
+    <figure class="hero-photo">
       <img src="images/ankit-opvs-profile.jpg" alt="Ankit Kumar Verma (Ankit opvs), graphic designer in Giridih, Jharkhand, India — YouTube thumbnail and website designer" width="1000" height="1250" fetchpriority="high">
       <figcaption><span data-i18n="photoCap1">Ankit Kumar Verma</span> · <span data-i18n="photoCap2">Giridih, Jharkhand</span></figcaption>
     </figure>
@@ -923,8 +952,8 @@ var meta=document.getElementById("themeColor");if(meta)meta.setAttribute("conten
   <button class="lb-btn lb-next" id="lbNext" aria-label="Next project">→</button>
 </div>
 
-<script src="projects.js"></script>
-<script src="translations.js"></script>
-<script src="script.js"></script>
+<script defer src="projects.js"></script>
+<script defer src="translations.js"></script>
+<script defer src="script.js"></script>
 </body>
 </html>
