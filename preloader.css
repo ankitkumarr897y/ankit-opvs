@@ -1,0 +1,69 @@
+/* ============================================================
+   Ankit opvs — premium preloader
+   Orange "A" logo reveal + counter + curtain opening.
+   Works with all 4 themes (White / Black / Ivory / Obsidian)
+   through the existing CSS variables.
+   - Total ~1.15s first visit; same-session repeat ~0.3s
+     (html.pre-quick, set by the tiny head script).
+   - Pure CSS timeline: curtains open even if JS fails; hero
+     text/images keep loading behind it (SEO/LCP safe).
+   - prefers-reduced-motion: no preloader at all.
+   ============================================================ */
+#preloader{position:fixed;inset:0;z-index:400;display:block;background:transparent;
+  font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  animation:preKill .01s linear 1.16s forwards}
+.pre-curtain{position:absolute;top:0;bottom:0;width:50.5%;will-change:transform;
+  background:radial-gradient(700px 440px at 50% 34%,var(--accent-soft),transparent 66%),linear-gradient(165deg,var(--paper),var(--paper-2) 80%)}
+.pre-curtain-l{left:0;animation:preCurtainL .5s cubic-bezier(.76,0,.24,1) .68s forwards}
+.pre-curtain-r{right:0;animation:preCurtainR .5s cubic-bezier(.76,0,.24,1) .68s forwards}
+.pre-curtain-l::after,.pre-curtain-r::after{content:"";position:absolute;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,transparent,var(--accent),transparent)}
+.pre-curtain-l::after{right:0}.pre-curtain-r::after{left:0}
+@keyframes preCurtainL{to{transform:translateX(-101%)}}
+@keyframes preCurtainR{to{transform:translateX(101%)}}
+@keyframes preKill{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+.pre-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:24px;text-align:center;
+  animation:preCenterOut .34s ease .62s forwards}
+@keyframes preCenterOut{to{opacity:0;transform:translateY(-14px) scale(.985)}}
+.pre-mark{position:relative;width:96px;height:96px;display:grid;place-items:center;
+  animation:preLogoIn .62s cubic-bezier(.22,.9,.3,1) both}
+.pre-mark img{width:88px;height:88px;border-radius:24px;display:block;object-fit:cover;
+  box-shadow:0 0 0 1px var(--line),0 24px 52px rgba(0,0,0,.28)}
+.pre-mark::before{content:"";position:absolute;inset:-8px;border-radius:30px;
+  background:conic-gradient(from -90deg,#ff7a1a 0deg,#f04e00 300deg,transparent 300deg 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;padding:2px;
+  animation:preRing .68s cubic-bezier(.6,0,.3,1) both}
+@keyframes preLogoIn{from{opacity:0;transform:scale(.8) translateY(12px) rotate(-3deg)}to{opacity:1;transform:scale(1) translateY(0) rotate(0)}}
+@keyframes preRing{from{transform:rotate(-140deg);opacity:0}to{transform:rotate(0deg);opacity:1}}
+.pre-name{font-family:inherit;font-size:clamp(1.15rem,4vw,1.5rem);font-weight:800;letter-spacing:.06em;color:var(--ink);
+  animation:preNameIn .6s ease .12s both}
+.pre-name em{font-style:normal;color:var(--accent)}
+.pre-sub{font-family:inherit;font-size:.72rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft);
+  padding-left:.32em;animation:preNameIn .6s ease .22s both}
+@keyframes preNameIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.pre-count{font-size:.85rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.18em;color:var(--accent);
+  animation:preNameIn .5s ease .18s both}
+.pre-bar{width:180px;height:3px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
+.pre-bar span{display:block;height:100%;width:100%;border-radius:99px;
+  background:linear-gradient(90deg,#f04e00,#ff7a1a);
+  transform-origin:0 50%;animation:preBarFill .62s cubic-bezier(.6,0,.3,1) .05s both}
+@keyframes preBarFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* click / JS skip */
+#preloader.done{animation:preKill .01s linear .42s forwards}
+#preloader.done .pre-curtain-l,#preloader.done .pre-curtain-r{animation:none;transition:transform .42s cubic-bezier(.76,0,.24,1)}
+#preloader.done .pre-curtain-l{transform:translateX(-101%)}
+#preloader.done .pre-curtain-r{transform:translateX(101%)}
+#preloader.done .pre-center{animation:none;opacity:0;transition:opacity .18s ease}
+
+/* repeat visit in same session: quick */
+html.pre-quick #preloader{animation:preKill .01s linear .3s forwards}
+html.pre-quick .pre-curtain-l,html.pre-quick .pre-curtain-r{animation-duration:.26s;animation-delay:.06s}
+html.pre-quick .pre-center{animation:preCenterOut .16s ease .02s forwards}
+html.pre-quick .pre-mark,html.pre-quick .pre-name,html.pre-quick .pre-sub,html.pre-quick .pre-count{animation-duration:.18s;animation-delay:0s}
+html.pre-quick .pre-bar span{animation-duration:.16s;animation-delay:0s}
+
+@media(prefers-reduced-motion:reduce){#preloader{display:none!important}}
+@media print{#preloader{display:none!important}}

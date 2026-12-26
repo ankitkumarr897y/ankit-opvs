@@ -56,8 +56,10 @@ document.documentElement.setAttribute("data-theme",t);
 var colors={white:"#ffffff",black:"#000000",ivory:"#f5f0e6",gold:"#100e0a"};
 var meta=document.getElementById("themeColor");if(meta)meta.setAttribute("content",colors[t]);})();
 </script>
+<script>/* preloader: same-session repeat visit = quick */(function(){try{if(sessionStorage.getItem('ankit_pre_seen'))document.documentElement.classList.add('pre-quick');sessionStorage.setItem('ankit_pre_seen','1')}catch(e){}})();</script>
 <link rel="preload" as="image" href="images/ankit-opvs-profile.jpg" media="(min-width: 861px)">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="preloader.css">
 <noscript><style>.reveal,.hero-copy>*,.hero-photo figcaption,.socials li,.included li,.tools li,.quote-points li,.plan-feats li{opacity:1 !important;transform:none !important}.hero-photo img,.about-photo img{clip-path:none !important}</style></noscript>
 <script type="application/ld+json">
 {
@@ -453,6 +455,7 @@ var meta=document.getElementById("themeColor");if(meta)meta.setAttribute("conten
 </script>
 </head>
 <body>
+<div id="preloader" aria-hidden="true"><div class="pre-curtain pre-curtain-l"></div><div class="pre-curtain pre-curtain-r"></div><div class="pre-center"><div class="pre-mark"><img src="images/ankit-opvs-logo.png" alt="Ankit opvs logo" width="88" height="88"></div><div class="pre-name">Ankit <em>opvs</em></div><div class="pre-sub">Graphic &amp; Website Designer &middot; Giridih</div><div class="pre-count">0%</div><div class="pre-bar"><span></span></div></div></div>
 <a class="skip" href="#work" data-i18n="skip">Skip to work</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -956,6 +959,7 @@ var meta=document.getElementById("themeColor");if(meta)meta.setAttribute("conten
   <button class="lb-btn lb-next" id="lbNext" aria-label="Next project">→</button>
 </div>
 
+<script src="preloader.js"></script>
 <script defer src="projects.js"></script>
 <script defer src="translations.js"></script>
 <script defer src="script.js"></script>
